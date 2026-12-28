@@ -13,10 +13,8 @@ int main() {
         perror("Dosya acilamadi");
         return 1;
     }
-    /*fscanf(f, "%20s %20s %f",ad,soyad, &ort);
-    printf("Ad: %s Soyad: %s Ortalama: %.2f\n", ad,soyad,ort);
-    */
-    //20+1+20+1+3+1+3+1+3+1
+    
+    //20+1+20+1+3+1+3+1+3+1=54
     char satir[54];
     int k=0;
     while (fgets(satir,54,f)) {// NULL döndürdüğünde dosya bitmiştir döngüden çıkılır.
