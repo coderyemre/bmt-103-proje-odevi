@@ -1,8 +1,8 @@
 #include <stdio.h>
 //Öğrenci structımızı tanımlıyoruz.
 struct Ogrenci {
-    char ad[20];
-    char soyad[20];
+    char ad[21];
+    char soyad[21];
     float ortalama;
 };
 
@@ -13,11 +13,11 @@ int main() {
         perror("Dosya acilamadi");
         return 1;
     }
-    
+     
     //20+1+20+1+3+1+3+1+3+1=54
-    char satir[54];
+    char satir[64];
     int k=0;
-    while (fgets(satir,54,f)) {// NULL döndürdüğünde dosya bitmiştir döngüden çıkılır.
+    while (fgets(satir,64,f)) {// NULL döndürdüğünde dosya bitmiştir döngüden çıkılır.
         if (satir[0]=='\n' || satir[0]=='\0') {//Olası boş satırlar için kotrol
             continue;
         }
