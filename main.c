@@ -82,7 +82,6 @@ int main() {
         }
         (ogrenci_listesi+k)->ortalama=toplam/3.0;
         k++;
-
     }
     if (k == 0) {
         printf("Dosyada gecerli ogrenci bulunamadi");
@@ -97,12 +96,12 @@ int main() {
     }
     ort=ort/k;
     fclose(f);//Okunan dosya kapatılıyor
+
     //YAZMA
     FILE *h = fopen("tekrar.txt", "w");//Yazılacak dosya açılıyor
     if (h == NULL) {
         perror("Dosya olusturulamadi"); return 1;
     }
-
     for (int i=0; i<k; i++) {//Ortalamanın altındaki öğrenciler dosyaya yazılıyor
         if ((ogrenci_listesi+i)->ortalama<ort) {
             fprintf(h, "%s %s %.3f\n", (ogrenci_listesi+i)->ad, (ogrenci_listesi+i)->soyad, (ogrenci_listesi+i)->ortalama);
