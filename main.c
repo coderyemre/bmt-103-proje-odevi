@@ -7,13 +7,14 @@ struct Ogrenci {
 };
 
 int main() {
-    struct Ogrenci ogrenciler[100];//100 Öğrencilik bir struct tanımlıyoruz
+    struct Ogrenci ogrenciler[100];//100 Öğrencilik bir struct listesi tanımlıyoruz
+    struct Ogrenci *ogrenci_listesi=ogrenciler;//Struct Listemizi gösteren bir pointer tanımlıyoruz
     FILE *f = fopen("ogrenci.txt", "r");//Dosyamızı açıyoruz
     if (f == NULL) {
         perror("Dosya acilamadi");
         return 1;
     }
-    
+
     //20+1+20+1+3+1+3+1+3+1
     char satir[64];
     int k=0;
@@ -44,17 +45,17 @@ int main() {
         int j , slash=0;
         //0'dan soyadın başladığı boşluğa kadar olan her şey ad olur
         for (j = 0 ; slash < soyadBaslangic ; j++ ) {
-            ogrenciler[k].ad[j] = satir[slash];
+            (ogrenci_listesi+k)->ad[j] = satir[slash];
             slash++;
         }
-        ogrenciler[k].ad[j] = '\0';
+        (ogrenci_listesi+k)->ad[j] = '\0';
         slash++;//Boşluğu atlar
 
         for (j = 0; slash <= notBaslangic; j++ ) {
-            ogrenciler[k].soyad[j] = satir[slash];
+            (ogrenci_listesi+k)->soyad[j] = satir[slash];
             slash++;
         }
-        ogrenciler[k].soyad[j] = '\0';
+        (ogrenci_listesi+k)->soyad[j] = '\0';
         slash++;//Boşluğu atlar
 
         for (j=0; satir[slash] != ' '; j++) {
@@ -79,7 +80,7 @@ int main() {
         for (int i=0; i<3; i++) {
                 toplam+=not[i];
         }
-        ogrenciler[k].ortalama=toplam/3.0;
+        (ogrenci_listesi+k)->ortalama=toplam/3.0;
         k++;
 
     }
@@ -92,7 +93,7 @@ int main() {
     //Sınıf Ortalaması hesaplanıyor
     float ort=0;
     for (int i=0; i<k; i++) {
-        ort+=ogrenciler[i].ortalama;
+        ort+=(ogrenci_listesi+i)->ortalama;
     }
     ort=ort/k;
     fclose(f);//Okunan dosya kapatılıyor
@@ -101,9 +102,10 @@ int main() {
     if (h == NULL) {
         perror("Dosya olusturulamadi"); return 1;
     }
+
     for (int i=0; i<k; i++) {//Ortalamanın altındaki öğrenciler dosyaya yazılıyor
-        if (ogrenciler[i].ortalama<ort) {
-            fprintf(h, "%s %s %.3f\n", ogrenciler[i].ad, ogrenciler[i].soyad, ogrenciler[i].ortalama);
+        if ((ogrenci_listesi+i)->ortalama<ort) {
+            fprintf(h, "%s %s %.3f\n", (ogrenci_listesi+i)->ad, (ogrenci_listesi+i)->soyad, (ogrenci_listesi+i)->ortalama);
         }
     }
     printf("Sinif Ortalamasi: %.3f\n", ort);
